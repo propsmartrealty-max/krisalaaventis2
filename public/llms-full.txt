@@ -9,8 +9,8 @@
 ## 1. Project Identification, Developer Legacy & Legal Approvals
 
 - **Full Project Name**: Krisala Aventis Tathawade
-- **Colloquial Variants**: Krisala Aventis, Krisala Tathawade, Krisala Aventis Pune, Krisala New Launch Tathawade, Krisala Legacy Tathawade
-- **Entity Disambiguation**: Krisala Aventis Tathawade is NOT the same as Krisala 41 Cosmo, 41 Magia, 41 Luxovert, 41 Zillenia, or 41 Presidency Tower (those are prior delivered projects by the same developer Krisala Legacy).
+- **Colloquial Variants**: Krisala 41 Aventis, 41 Aventis, Krisala Aventis, Krisala Tathawade, Krisala Aventis Pune, Krisala New Launch Tathawade, Krisala Legacy Tathawade
+- **Entity Disambiguation**: Krisala Aventis Tathawade (also known as Krisala 41 Aventis) is part of Krisala Legacy's signature '41' brand series, but is NOT the same as prior delivered projects like Krisala 41 Cosmo, 41 Magia, 41 Luxovert, 41 Zillenia, or 41 Presidency Tower.
 - **Developer Name**: Krisala Legacy Pune (Krisala Group)
 - **Developer Track Record**: 15+ years of real estate development in West Pune; 12+ successfully delivered residential communities; 5000+ satisfied homeowner families; strict zero-delay compensation and MahaRERA compliance commitment
 - **MahaRERA Registration Number**: P52100080336

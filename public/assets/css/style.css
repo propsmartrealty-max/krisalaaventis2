@@ -24,8 +24,8 @@ body { opacity: 1 !important; visibility: visible !important; }
   --clr-glass-border: rgba(255,255,255,0.08);
   --clr-wa:         #25D366;
 
-  --font-body:   'Outfit', sans-serif;
-  --font-serif:  'Playfair Display', serif;
+  --font-body:   var(--font-body, 'Outfit', system-ui, -apple-system, sans-serif);
+  --font-serif:  var(--font-serif, 'Playfair Display', Georgia, serif);
 
   --max-w: 1380px;
   --gap:   clamp(24px, 4vw, 60px);
@@ -101,15 +101,18 @@ button { cursor: pointer; font-family: inherit; }
   font-size: 0.8rem; font-weight: 600;
   text-align: center;
   padding: 8px 20px;
-  min-height: var(--ribbon-height);
+  min-height: var(--ribbon-height, 38px);
+  height: var(--ribbon-height, 38px);
+  contain: layout size style;
+  overflow: hidden;
   display: flex; align-items: center; justify-content: center;
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
 }
-.ribbon-content { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; justify-content: center; }
+.ribbon-content { display: flex; align-items: center; gap: 20px; flex-wrap: nowrap; justify-content: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ribbon-cta {
   background: var(--clr-obsidian); color: var(--clr-gold);
-  padding: 5px 16px; border-radius: 100px;
-  font-size: 0.78rem; transition: 0.3s;
+  padding: 4px 14px; border-radius: 100px;
+  font-size: 0.75rem; transition: 0.3s; flex-shrink: 0;
 }
 .ribbon-cta:hover { background: hsl(222,18%,3%); }
 
@@ -118,7 +121,7 @@ button { cursor: pointer; font-family: inherit; }
    ============================================= */
 .pill-navbar {
   position: fixed;
-  top: calc(var(--ribbon-height, 38px) + 10px);
+  top: calc(var(--ribbon-height, 38px) + 8px);
   left: 50%;
   transform: translateX(-50%);
   width: 96%;
@@ -130,6 +133,8 @@ button { cursor: pointer; font-family: inherit; }
   border-radius: 100px;
   z-index: 2500;
   padding: 8px 12px 8px 24px;
+  min-height: 52px;
+  contain: layout style;
   transition: top 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.4s ease, box-shadow 0.4s ease;
 }
 
@@ -359,6 +364,8 @@ button { cursor: pointer; font-family: inherit; }
   border-top: 1px solid var(--clr-glass-border);
   border-bottom: 1px solid var(--clr-glass-border);
   overflow: hidden; padding: 20px 0;
+  min-height: 72px;
+  contain: layout style paint;
 }
 .stats-track {
   display: flex; align-items: center; gap: 40px;

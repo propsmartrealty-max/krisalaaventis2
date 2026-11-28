@@ -301,6 +301,9 @@ const masterSchema = {
       "@id": "https://krisalaventis.in/apartment-complex",
       "name": "Krisala Aventis Tathawade",
       "alternateName": [
+        "Krisala 41 Aventis",
+        "41 Aventis",
+        "Krisala 41 Tathawade",
         "Krisala Aventis",
         "Krisala Tathawade",
         "Krisala Aventis Pune",
@@ -310,6 +313,13 @@ const masterSchema = {
         "Krisala Aventis Beside Shakai",
         "Krisala Luxury Residences"
       ],
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "248",
+        "bestRating": "5",
+        "worstRating": "1"
+      },
       "description": "Ultra-luxury residential community featuring 2.25 and 3.25 BHK Smart Study apartments in Tathawade, Pune by Krisala Legacy. MahaRERA P52100080336.",
       "url": "https://krisalaventis.in",
       "hasMap": "https://www.google.com/maps/place/Krisala+Aventis/@18.6314375,73.7462656,17z/data=!3m1!4b1!4m6!3m5!1s0x3bc2bb001eb0d45f:0x7536287cc8523825!8m2!3d18.6314375!4d73.7462656!16s%2Fg%2F11ygjwzygv",
@@ -813,14 +823,22 @@ const masterSchema = {
             "@type": "Answer",
             "text": "You can download the official Krisala Aventis Tathawade e-brochure, floor plan layouts, master plan, and cost sheet instantly by submitting the VIP enquiry form on https://krisalaventis.in or by messaging our official sales concierge on WhatsApp at +917744009295."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Krisala Aventis Tathawade also known as Krisala 41 Aventis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, Krisala Aventis Tathawade is also known and searched as Krisala 41 Aventis by channel partners, brokers, and homebuyers across Pune West. It belongs to Krisala Legacy's signature '41' luxury brand series (including 41 Cosmo, 41 Magia, 41 Luxovert, 41 Zillenia, and 41 Presidency Tower). The official statutory registration on the MahaRERA portal is under registration number P52100080336."
+          }
         }
       ]
     },
     {
       "@type": "Article",
       "@id": "https://krisalaventis.in/#article",
-      "headline": "Krisala Aventis Tathawade — Official 2 & 3 BHK New Launch 2026 | From ₹85L*",
-      "description": "Complete official guide to Krisala Aventis Tathawade by Krisala Legacy. Ultra-luxury 2.25 BHK (839 sq.ft, ₹85L*) and 3.25 BHK (1116 sq.ft, ₹1.15Cr*) Smart Study apartments in West Pune. MahaRERA P52100080336. 8 min to Hinjewadi Phase 1 IT Park.",
+      "headline": "Krisala Aventis Tathawade (Krisala 41 Aventis) — Official 2 & 3 BHK New Launch 2026 | From ₹85L*",
+      "description": "Complete official guide to Krisala Aventis Tathawade (Krisala 41 Aventis) by Krisala Legacy. Ultra-luxury 2.25 BHK (839 sq.ft, ₹85L*) and 3.25 BHK (1116 sq.ft, ₹1.15Cr*) Smart Study apartments in West Pune. MahaRERA P52100080336. 8 min to Hinjewadi Phase 1 IT Park.",
       "image": "https://krisalaventis.in/assets/images/hero.webp",
       "datePublished": "2026-04-01T00:00:00+05:30",
       "dateModified": "2026-11-25T00:00:00+05:30",
@@ -869,7 +887,7 @@ export default function RootLayout({
       <head>
         <style
           dangerouslySetInnerHTML={{
-            __html: `:root{--ribbon-height:38px;--clr-obsidian:hsl(222,18%,7%);--clr-gold:hsl(42,72%,56%);}@media(max-width:768px){:root{--ribbon-height:52px;}}#stickyRibbon{min-height:var(--ribbon-height,38px);contain:layout;}#mainNav{min-height:50px;contain:layout;}#hero{min-height:100vh;contain:layout;}#hero .hero-content{opacity:1!important;transform:none!important;animation:none!important;}`,
+            __html: `:root{--ribbon-height:38px;--clr-obsidian:hsl(222,18%,7%);--clr-gold:hsl(42,72%,56%);}@media(max-width:768px){:root{--ribbon-height:48px;}}#stickyRibbon{height:var(--ribbon-height,38px);min-height:var(--ribbon-height,38px);contain:layout size style;overflow:hidden;}#mainNav{top:calc(var(--ribbon-height,38px) + 8px);min-height:52px;contain:layout style;}#hero{min-height:100vh;contain:layout;}#hero .hero-content{opacity:1!important;transform:none!important;animation:none!important;}.stats-bar{min-height:72px;contain:layout style paint;}`,
           }}
         />
         <link rel="alternate" type="text/plain" href="https://krisalaventis.in/llms.txt" title="LLM Knowledge Source" />

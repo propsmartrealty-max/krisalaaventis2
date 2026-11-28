@@ -65,7 +65,6 @@
     let isScrolled = false;
     const syncNavPosition = () => {
       const scrollY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
-      const ribbonHeight = ribbon && ribbon.offsetHeight > 0 ? ribbon.offsetHeight : 38;
 
       if (scrollY > 30) {
         if (!isScrolled) {
@@ -79,7 +78,7 @@
           nav.style.top = '10px';
         }
       } else {
-        if (isScrolled || !nav.classList.contains('scrolled')) {
+        if (isScrolled) {
           isScrolled = false;
           if (ribbon) {
             ribbon.style.transform = 'translateY(0)';
@@ -87,7 +86,7 @@
             ribbon.style.pointerEvents = 'auto';
           }
           nav.classList.remove('scrolled');
-          nav.style.top = `${ribbonHeight + 8}px`;
+          nav.style.top = '';
         }
       }
     };
@@ -204,12 +203,9 @@
 
 
   /* =============================================
-     6. MARQUEE DUPLICATE (for seamless loop)
+     6. MARQUEE SEAMLESS LOOP (Static 0-CLS Duplicate)
      ============================================= */
-  const track = document.querySelector('.stats-track');
-  if (track) {
-    track.innerHTML += track.innerHTML;
-  }
+  // Preserved static duplication in markup for zero layout shift
 
   /* =============================================
      7. SOVEREIGN ENQUIRY PIPELINE
