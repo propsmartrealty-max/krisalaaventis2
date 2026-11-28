@@ -8,6 +8,20 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://krisalaventis.in/pricing",
   },
+  keywords: [
+    "krisala aventis tathawade price",
+    "krisala 41 aventis price list",
+    "krisala aventis cost sheet 2026",
+    "tathawade luxury flats price list 2026",
+    "2.25 bhk price in tathawade",
+    "3.25 bhk price in tathawade wakad",
+    "luxury flats in tathawade starting 85 lakh",
+    "pre launch prices tathawade luxury flats",
+    "all inclusive cost sheet krisala aventis",
+    "maharera p52100080336 price",
+    "luxury apartments price near hinjewadi",
+    "stamp duty registration charges pune tathawade"
+  ],
   openGraph: {
     title: "Krisala Aventis Price & Cost Sheet 2026 | 2 & 3 BHK Tathawade",
     description: "Official 2026 price list and detailed cost sheet for Krisala Aventis Tathawade. 2.25 BHK from ₹85L* & 3.25 BHK from ₹1.15 Cr*. MahaRERA P52100080336.",

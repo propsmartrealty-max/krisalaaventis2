@@ -7,6 +7,21 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://krisalaventis.in/location",
   },
+  keywords: [
+    "krisala aventis location",
+    "krisala aventis address",
+    "krisala aventis beside shakai circle tathawade",
+    "flats near mumbai pune highway tathawade",
+    "luxury flats near hinjewadi phase 1",
+    "flats near bhumkar chowk wakad",
+    "apartments near dange chowk",
+    "flats near phoenix mall of the millennium wakad",
+    "schools near tathawade pune",
+    "flats near akshara international school tathawade",
+    "colleges near tathawade jspm indira",
+    "pune metro line 3 wakad station flats",
+    "tathawade pune pin code 411033 real estate"
+  ],
   openGraph: {
     title: "Krisala Aventis Location & Address — Beside Shakai, Tathawade",
     description: "Strategic gateway location in Tathawade Pune with zero-traffic connectivity to Hinjewadi IT Park and Pune-Mumbai Highway. MahaRERA P52100080336.",

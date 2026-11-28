@@ -7,6 +7,23 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://krisalaventis.in/tathawade-vs-wakad",
   },
+  keywords: [
+    "tathawade vs wakad real estate",
+    "tathawade vs wakad price comparison 2026",
+    "tathawade vs wakad property investment",
+    "luxury flats in tathawade",
+    "luxury flats in wakad",
+    "premium 2 bhk in wakad vs tathawade",
+    "luxury 3 bhk in tathawade wakad",
+    "flats in wakad near tathawade",
+    "rental yield in tathawade near hinjewadi",
+    "capital appreciation in tathawade vs wakad",
+    "krisala aventis tathawade wakad",
+    "krisala 41 aventis",
+    "flats near bhumkar chowk wakad",
+    "luxury apartments near hinjewadi phase 1",
+    "best property to buy in west pune"
+  ],
   openGraph: {
     title: "Tathawade vs Wakad Real Estate Comparison 2026 | Krisala Aventis",
     description: "Detailed price per sq.ft, infrastructure, and ROI comparison between Tathawade and Wakad.",

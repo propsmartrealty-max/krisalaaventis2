@@ -47,7 +47,51 @@ export const metadata: Metadata = {
     "3.25 BHK Flats in Tathawade",
     "Flats near Hinjewadi Phase 1",
     "Flats in Tathawade Pune",
-    "MahaRERA P52100080336"
+    "MahaRERA P52100080336",
+    "luxury flats in tathawade",
+    "premium apartments in tathawade",
+    "luxury 2 bhk flats in tathawade",
+    "luxury 3 bhk flats in tathawade",
+    "ultra luxury apartments in tathawade pune",
+    "flats in tathawade 2 bhk luxury",
+    "flats in tathawade 3 bhk luxury",
+    "2.25 bhk luxury flats in tathawade",
+    "3.25 bhk luxury apartments in tathawade",
+    "high rise apartments in tathawade",
+    "gated community flats in tathawade",
+    "flats in tathawade with swimming pool",
+    "aluform construction flats in tathawade",
+    "new launch luxury projects in tathawade 2026",
+    "pre launch luxury flats in tathawade",
+    "under construction luxury flats in tathawade",
+    "best residential projects in tathawade pune",
+    "top 10 luxury apartments in tathawade pune",
+    "top builders in tathawade pune",
+    "luxury flats in wakad",
+    "premium apartments in wakad",
+    "luxury 2 bhk in wakad",
+    "luxury 3 bhk in wakad",
+    "flats in wakad near tathawade",
+    "luxury flats near bhumkar chowk wakad",
+    "luxury apartments near dange chowk wakad",
+    "new projects in wakad pune 2026",
+    "flats near phoenix mall of the millennium wakad",
+    "luxury flats near hinjewadi phase 1 it park",
+    "luxury 2 bhk near hinjewadi it park",
+    "luxury 3 bhk near hinjewadi it park",
+    "apartments near mumbai pune highway tathawade",
+    "flats near mumbai bangalore highway tathawade",
+    "luxury flats near shakai circle tathawade",
+    "luxury flats near jspm college tathawade",
+    "luxury flats near indira college tathawade wakad",
+    "apartments near akshara international school tathawade",
+    "tathawade vs wakad property investment",
+    "tathawade vs wakad price comparison 2026",
+    "rental yield in tathawade near hinjewadi",
+    "capital appreciation in tathawade real estate",
+    "best real estate investment in west pune for nri",
+    "nri property investment in tathawade pune",
+    "luxury flats in tathawade for it professionals"
   ],
   alternates: {
     canonical: "https://krisalaventis.in",
@@ -594,6 +638,7 @@ export default function Home() {
 
     <div class="authority-tabs">
       <button class="auth-tab-btn active" data-auth="auth-krisala">🏢 Krisala Legacy Portfolio (21)</button>
+      <button class="auth-tab-btn" data-auth="auth-luxury">💎 Tathawade &amp; Wakad Luxury (20)</button>
       <button class="auth-tab-btn" data-auth="auth-west">💼 West Pune IT Corridor (18)</button>
       <button class="auth-tab-btn" data-auth="auth-pcmc">🏛️ PCMC Growth Nodes (12)</button>
       <button class="auth-tab-btn" data-auth="auth-central">🌆 Prime Central &amp; East (12)</button>
@@ -601,6 +646,90 @@ export default function Home() {
     </div>
 
     <div class="authority-panels">
+      <div class="authority-panel" id="auth-luxury">
+        <div class="authority-chips-grid">
+          <a title="Luxury Flats in Tathawade — 2 &amp; 3 BHK" href="/pricing" class="authority-keyword-chip">
+            <span class="kw-text">Luxury Flats in Tathawade</span>
+            <span class="kw-intent">From ₹85 Lakh*</span>
+          </a>
+          <a title="Premium Apartments in Tathawade" href="/floor-plans" class="authority-keyword-chip">
+            <span class="kw-text">Premium Apartments in Tathawade</span>
+            <span class="kw-intent">Smart Study Pods</span>
+          </a>
+          <a title="Luxury Flats in Wakad vs Tathawade" href="/tathawade-vs-wakad" class="authority-keyword-chip">
+            <span class="kw-text">Luxury Flats in Wakad vs Tathawade</span>
+            <span class="kw-intent">25% Bigger Carpet</span>
+          </a>
+          <a title="Luxury 2 BHK Flats in Tathawade" href="/floor-plans" class="authority-keyword-chip">
+            <span class="kw-text">Luxury 2 BHK Flats in Tathawade</span>
+            <span class="kw-intent">839 Sq.ft Carpet</span>
+          </a>
+          <a title="Luxury 3 BHK Flats in Tathawade" href="/floor-plans" class="authority-keyword-chip">
+            <span class="kw-text">Luxury 3 BHK Flats in Tathawade</span>
+            <span class="kw-intent">1116 Sq.ft Deck</span>
+          </a>
+          <a title="Flats near Hinjewadi Phase 1 IT Park" href="/location" class="authority-keyword-chip">
+            <span class="kw-text">Flats near Hinjewadi Phase 1 IT Park</span>
+            <span class="kw-intent">8-10 Min Commute</span>
+          </a>
+          <a title="Luxury Flats near Bhumkar Chowk Wakad" href="/location" class="authority-keyword-chip">
+            <span class="kw-text">Luxury Flats near Bhumkar Chowk Wakad</span>
+            <span class="kw-intent">4 Min Access</span>
+          </a>
+          <a title="New Launch Luxury Projects Tathawade 2026" href="/#inventory-matrix" class="authority-keyword-chip">
+            <span class="kw-text">New Launch Luxury Projects Tathawade 2026</span>
+            <span class="kw-intent">Dec 2026 Possession</span>
+          </a>
+          <a title="Aluform Construction Flats in Tathawade" href="/#overview" class="authority-keyword-chip">
+            <span class="kw-text">Aluform Construction Flats in Tathawade</span>
+            <span class="kw-intent">German Monolithic Tech</span>
+          </a>
+          <a title="Gated Community Flats in Tathawade with 40+ Amenities" href="/amenities" class="authority-keyword-chip">
+            <span class="kw-text">Gated Community Flats in Tathawade</span>
+            <span class="kw-intent">40+ Curated Amenities</span>
+          </a>
+          <a title="Flats in Tathawade with Rooftop Swimming Pool" href="/amenities" class="authority-keyword-chip">
+            <span class="kw-text">Flats in Tathawade with Swimming Pool</span>
+            <span class="kw-intent">Rooftop Infinity Deck</span>
+          </a>
+          <a title="Tathawade Luxury Flats Price List 2026" href="/pricing" class="authority-keyword-chip">
+            <span class="kw-text">Tathawade Luxury Flats Price List 2026</span>
+            <span class="kw-intent">All-Inclusive Cost Sheet</span>
+          </a>
+          <a title="Krisala 41 Aventis Luxury High Rise" href="/maharera" class="authority-keyword-chip">
+            <span class="kw-text">Krisala 41 Aventis Luxury High Rise</span>
+            <span class="kw-intent">MahaRERA P52100080336</span>
+          </a>
+          <a title="Luxury Apartments near Mumbai Pune Highway" href="/location" class="authority-keyword-chip">
+            <span class="kw-text">Luxury Apartments near Mumbai-Pune Highway</span>
+            <span class="kw-intent">Zero-Latency Transit</span>
+          </a>
+          <a title="Tathawade vs Wakad Property Investment" href="/tathawade-vs-wakad" class="authority-keyword-chip">
+            <span class="kw-text">Tathawade vs Wakad Property Investment</span>
+            <span class="kw-intent">Higher ROI &amp; Yield</span>
+          </a>
+          <a title="Under Construction Luxury Flats in Tathawade" href="/#inventory-matrix" class="authority-keyword-chip">
+            <span class="kw-text">Under Construction Luxury Flats in Tathawade</span>
+            <span class="kw-intent">High Velocity Build</span>
+          </a>
+          <a title="2.25 BHK Smart Study Homes Tathawade" href="/floor-plans" class="authority-keyword-chip">
+            <span class="kw-text">2.25 BHK Smart Study Homes Tathawade</span>
+            <span class="kw-intent">Dedicated WFH Pod</span>
+          </a>
+          <a title="3.25 BHK Luxury Suite Tathawade Wakad" href="/floor-plans" class="authority-keyword-chip">
+            <span class="kw-text">3.25 BHK Luxury Suite Tathawade Wakad</span>
+            <span class="kw-intent">Panoramic Deck View</span>
+          </a>
+          <a title="Flats near Phoenix Mall of the Millennium Wakad" href="/location" class="authority-keyword-chip">
+            <span class="kw-text">Flats near Phoenix Mall of the Millennium</span>
+            <span class="kw-intent">5 Min Drive</span>
+          </a>
+          <a title="Top Builders in Tathawade Pune — Krisala Legacy" href="/#overview" class="authority-keyword-chip">
+            <span class="kw-text">Top Builders in Tathawade Pune</span>
+            <span class="kw-intent">15+ Yrs &amp; 12+ Landmarks</span>
+          </a>
+        </div>
+      </div>
       <div class="authority-panel active" id="auth-krisala">
         <div class="authority-chips-grid">
           
