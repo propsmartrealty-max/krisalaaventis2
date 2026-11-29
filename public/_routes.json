@@ -1,18 +1,20 @@
 {
   "version": 1,
   "include": [
-    "/api/*",
-    "/market/*",
-    "/"
+    "/*"
   ],
   "exclude": [
     "/assets/*",
     "/favicon.png",
-    "/icon.svg",
+    "/favicon.ico",
+    "/icon-192.png",
+    "/apple-touch-icon.png",
     "/manifest.json",
     "/robots.txt",
     "/*.xml",
     "/llms.txt",
-    "/llms-full.txt"
+    "/llms-full.txt",
+    "/ai-knowledge.json",
+    "/.well-known/*"
   ]
 }

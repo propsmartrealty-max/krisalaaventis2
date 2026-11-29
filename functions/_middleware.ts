@@ -1,8 +1,13 @@
 // Cloudflare Pages Edge Middleware for Krisala Aventis
-// Enterprise-Grade 301 Redirect Engine:
-// - Canonical apex (www → non-www, http → https)
-// - 5,400+ Pruned Doorway Page redirects → Core Authority Pillars
-// - Wildcard /market/* pattern-matched redirects (runs at edge, zero latency)
+// Enterprise-Grade Canonical Normalization & 301 Redirect Engine:
+// - Single-Hop Apex Canonical (Strip 'www.' → 'krisalaventis.in')
+// - Single-Hop HTTPS Enforcement (http: → https:)
+// - Single-Hop Path Lowercasing (/Pricing, /Floor-Plans → /pricing, /floor-plans)
+// - Single-Hop .html Extension Stripping (/pricing.html → /pricing)
+// - Single-Hop Trailing Slash Normalization (/pricing/ → /pricing, root '/' preserved)
+// - Duplicate Route Collapse (/index, /home → /)
+// - 5,400+ Pruned Doorway Page Wildcard (/market/*) → Core Authority Pillars
+// - Full preservation of query parameters (e.g. UTM tags)
 
 // Legacy exact-match redirects
 const REDIRECT_MAP: Record<string, string> = {
@@ -46,7 +51,6 @@ const REDIRECT_MAP: Record<string, string> = {
 };
 
 // Keyword-to-pillar mapping for /market/* wildcard redirects (runs at edge, zero static files)
-// Priority order: most specific first
 const MARKET_KEYWORD_MAP: Array<[string, string]> = [
   ['floor-plan',    '/floor-plans'],
   ['floorplan',     '/floor-plans'],
@@ -106,37 +110,69 @@ function marketRedirectTarget(slug: string): string {
 export async function onRequest(context: any) {
   const url = new URL(context.request.url);
 
-  // 1. Force Apex Canonical (Strip 'www.')
-  if (url.hostname === 'www.krisalaventis.in' || url.hostname.startsWith('www.')) {
-    url.hostname = 'krisalaventis.in';
-    url.protocol = 'https:';
-    return Response.redirect(url.toString(), 301);
+  // Fast-path bypass for static assets and service worker
+  if (
+    url.pathname.startsWith('/assets/') ||
+    url.pathname.startsWith('/_next/') ||
+    url.pathname.startsWith('/.well-known/') ||
+    url.pathname === '/sw.js' ||
+    url.pathname === '/manifest.json' ||
+    url.pathname === '/favicon.ico' ||
+    url.pathname === '/favicon.png' ||
+    url.pathname.endsWith('.webp') ||
+    url.pathname.endsWith('.png') ||
+    url.pathname.endsWith('.jpg') ||
+    url.pathname.endsWith('.svg') ||
+    url.pathname.endsWith('.css') ||
+    url.pathname.endsWith('.js') ||
+    url.pathname.endsWith('.xml') ||
+    url.pathname.endsWith('.txt') ||
+    url.pathname.endsWith('.json')
+  ) {
+    return context.next();
   }
 
-  // 2. Force HTTPS
-  if (url.protocol === 'http:') {
-    url.protocol = 'https:';
-    return Response.redirect(url.toString(), 301);
+  const isWww = url.hostname.startsWith('www.');
+  const isHttp = url.protocol === 'http:';
+
+  // Path normalization:
+  let normalizedPath = url.pathname;
+
+  // 1. Lowercase pathname (keep search params untouched)
+  if (!normalizedPath.startsWith('/api/')) {
+    normalizedPath = normalizedPath.toLowerCase();
   }
 
-  // 3. Clean index.html / home duplicate paths
-  if (url.pathname === '/index.html' || url.pathname === '/home' || url.pathname === '/home.html') {
-    return Response.redirect('https://krisalaventis.in/', 301);
+  // 2. Strip .html extension
+  if (normalizedPath.endsWith('.html')) {
+    normalizedPath = normalizedPath.slice(0, -5);
   }
 
-  const cleanPath = url.pathname.replace(/\/+$/, '') || '/';
+  // 3. Strip trailing slashes on subpages (keep root '/')
+  normalizedPath = normalizedPath.replace(/\/+$/, '') || '/';
 
-  // 4. Exact-match legacy redirect map
-  if (REDIRECT_MAP[cleanPath]) {
-    return Response.redirect(`https://krisalaventis.in${REDIRECT_MAP[cleanPath]}`, 301);
+  // 4. Collapse index/home variants
+  if (normalizedPath === '/index' || normalizedPath === '/home') {
+    normalizedPath = '/';
   }
 
-  // 5. Enterprise Doorway Prune: /market/* wildcard pattern matching
-  // Any /market/ slug NOT served as a static HTML page gets 301'd to its authority pillar
-  if (cleanPath.startsWith('/market/') && cleanPath.length > 8) {
-    const slug = cleanPath.slice(8); // strip "/market/"
-    const target = marketRedirectTarget(slug);
-    return Response.redirect(`https://krisalaventis.in${target}`, 301);
+  // 5. Match exact-match redirect map
+  if (REDIRECT_MAP[normalizedPath]) {
+    normalizedPath = REDIRECT_MAP[normalizedPath];
+  } else if (normalizedPath.startsWith('/market/') && normalizedPath.length > 8) {
+    // 6. Prune doorway /market/* slugs
+    const slug = normalizedPath.slice(8);
+    normalizedPath = marketRedirectTarget(slug);
+  }
+
+  // Detect whether canonical redirection is needed
+  const isCanonicalHost = url.hostname === 'krisalaventis.in';
+  const isCanonicalProto = url.protocol === 'https:';
+  const isCanonicalPath = url.pathname === normalizedPath;
+
+  if (!isCanonicalHost || !isCanonicalProto || !isCanonicalPath) {
+    const targetUrl = `https://krisalaventis.in${normalizedPath}${url.search}`;
+    return Response.redirect(targetUrl, 301);
   }
 
   return context.next();

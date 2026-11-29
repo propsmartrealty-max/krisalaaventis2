@@ -133,10 +133,10 @@ export const metadata: Metadata = {
   },
   manifest: "/manifest.json",
   alternates: {
-    canonical: BASE_URL,
+    canonical: `${BASE_URL}/`,
     languages: {
-      "en-IN": BASE_URL,
-      "x-default": BASE_URL,
+      "en-IN": `${BASE_URL}/`,
+      "x-default": `${BASE_URL}/`,
     },
   },
   openGraph: {
