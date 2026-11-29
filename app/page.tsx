@@ -94,7 +94,7 @@ export const metadata: Metadata = {
     "luxury flats in tathawade for it professionals"
   ],
   alternates: {
-    canonical: "https://krisalaventis.in/",
+    canonical: "https://krisalaventis.in",
   },
   openGraph: {
     title: "Krisala Aventis Tathawade™ — Official Website | 2 & 3 BHK from ₹85L*",

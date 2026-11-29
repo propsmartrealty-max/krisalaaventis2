@@ -11,6 +11,39 @@ http://krisalaventis.in/*        https://krisalaventis.in/:splat   301!
 /sitemap /sitemap.xml 301
 /sitemap.html /sitemap.xml 301
 
+# Core Pillar Case-Resilient & Trailing-Slash Canonical Redirects
+/pricing/                 /pricing            301
+/Pricing                  /pricing            301
+/floor-plans/             /floor-plans        301
+/Floor-Plans              /floor-plans        301
+/Floor-plans              /floor-plans        301
+/location/                /location           301
+/Location                 /location           301
+/amenities/               /amenities          301
+/Amenities                /amenities          301
+/maharera/                /maharera           301
+/MahaRERA                 /maharera           301
+/Maharera                 /maharera           301
+/tathawade-vs-wakad/      /tathawade-vs-wakad 301
+/Tathawade-vs-Wakad       /tathawade-vs-wakad 301
+/Tathawade-Vs-Wakad       /tathawade-vs-wakad 301
+/near/                    /near               301
+/Near                     /near               301
+/price/                   /price              301
+/Price                    /price              301
+/guide/                   /guide              301
+/Guide                    /guide              301
+/compare/                 /compare            301
+/Compare                  /compare            301
+/feature/                 /feature            301
+/Feature                  /feature            301
+/blog/                    /blog               301
+/Blog                     /blog               301
+/invest/                  /invest             301
+/Invest                   /invest             301
+/market/                  /market             301
+/Market                   /market             301
+
 # Universal High-Intent Query Permutation Redirects (Direct 100% Crawlers & Users to Position #1 Content)
 /cost-sheet               /pricing            301
 /cost-sheet.html          /pricing            301

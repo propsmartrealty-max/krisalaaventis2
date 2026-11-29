@@ -3,12 +3,12 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://krisalaventis.in/</loc>
+    <loc>https://krisalaventis.in</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="en-IN" href="https://krisalaventis.in/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://krisalaventis.in/" />
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://krisalaventis.in" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krisalaventis.in" />
     <image:image>
       <image:loc>https://krisalaventis.in/assets/images/hero.webp</image:loc>
       <image:title>Krisala Aventis Tathawade Elevation &amp; High Rise Architecture</image:title>
