@@ -289,6 +289,30 @@ export default async function CategoryPage({
 
         {/* Pillar Sub-Directory Grid */}
         <section className="mb-16">
+          {category === "blog" && (
+            <div className="mb-10 p-6 md:p-8 rounded-2xl bg-gradient-to-r from-gray-900 via-gray-900/95 to-black border border-gold/40 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+              <div>
+                <span className="inline-block px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold text-xs font-bold uppercase tracking-wider mb-3">
+                  Featured Editorial Dossier • Prime Wakad
+                </span>
+                <h2 className="text-2xl font-serif text-white mb-2">
+                  <Link href="/blog/krisala-riverside-wakad" className="hover:text-gold transition-colors">
+                    Krisala Riverside Wakad: 3 &amp; 4 BHK Luxury Residences in Prime Wakad
+                  </Link>
+                </h2>
+                <p className="text-gray-300 text-sm max-w-2xl leading-relaxed">
+                  Deep-dive 2026 buyer report on Krisala Riverside Wakad (Wakad–Bhosari BRTS Road near Kaspate Wasti): carpet areas, indicative pricing, 3 &amp; 4 BHK Jodi options, and Tathawade vs. Wakad ROI.
+                </p>
+              </div>
+              <Link
+                href="/blog/krisala-riverside-wakad"
+                className="shrink-0 px-6 py-3 rounded-full bg-gold hover:bg-gold-light text-black font-bold text-sm transition-all"
+              >
+                Read Full Wakad Guide →
+              </Link>
+            </div>
+          )}
+
           <div className="flex items-center justify-between mb-8 pb-4 border-b border-gray-800">
             <div>
               <h2 className="text-2xl font-serif text-white">

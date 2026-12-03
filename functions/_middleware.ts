@@ -47,7 +47,11 @@ const REDIRECT_MAP: Record<string, string> = {
   '/krisala-aventis-vs-kolte-patil-tathawade': '/compare',
   '/best-3-bhk-under-1-5-crore-pune-2026': '/pricing',
   '/residential-flats-near-hinjewadi-phase-3': '/near',
-  '/syndication-feed.xml': '/feed.xml'
+  '/syndication-feed.xml': '/feed.xml',
+  '/krisala-riverside-wakad': '/blog/krisala-riverside-wakad',
+  '/krisala-riverside': '/blog/krisala-riverside-wakad',
+  '/riverside-wakad': '/blog/krisala-riverside-wakad',
+  '/krisala-wakad': '/blog/krisala-riverside-wakad'
 };
 
 // Keyword-to-pillar mapping for /market/* wildcard redirects (runs at edge, zero static files)

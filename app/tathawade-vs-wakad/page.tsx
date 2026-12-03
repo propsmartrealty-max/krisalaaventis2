@@ -264,6 +264,7 @@ export default function TathawadeVsWakadPage() {
               <h4 style={{ color: 'var(--clr-gold)', marginBottom: '14px' }}>Locality Intelligence</h4>
               <ul style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '0.88rem', color: 'var(--clr-silver)' }}>
                 <li><Link href="/tathawade-vs-wakad">Tathawade vs Wakad Real Estate</Link></li>
+                <li><Link href="/blog/krisala-riverside-wakad">Krisala Riverside Wakad (3 &amp; 4 BHK)</Link></li>
                 <li><Link href="/near/krisala-aventis-2-BHK-near-hinjewadi-phase-1-2025">Flats near Hinjewadi Phase 1</Link></li>
               </ul>
             </div>

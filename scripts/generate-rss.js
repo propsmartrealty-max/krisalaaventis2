@@ -58,6 +58,11 @@ const pillarPages = [
     title: 'Tathawade vs Wakad Real Estate Comparison 2026 — Price, ROI & Lifestyle',
     link: `${BASE_URL}/tathawade-vs-wakad`,
     desc: 'Objective 2026 comparative analysis: why Tathawade offers 25% larger carpet area and higher rental yields than Wakad.'
+  },
+  {
+    title: 'Krisala Riverside Wakad: 3 & 4 BHK Luxury Residences in Prime Wakad (2026 Guide)',
+    link: `${BASE_URL}/blog/krisala-riverside-wakad`,
+    desc: 'Complete 2026 buyer dossier on Krisala Riverside Wakad: configurations, carpet areas, indicative pre-launch pricing, 3 & 4 BHK Jodi options, amenities & ROI.'
   }
 ];
 

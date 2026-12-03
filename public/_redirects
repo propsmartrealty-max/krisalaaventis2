@@ -39,6 +39,12 @@ http://krisalaventis.in/*        https://krisalaventis.in/:splat   301!
 /Feature                  /feature            301
 /blog/                    /blog               301
 /Blog                     /blog               301
+/blog/Krisala-Riverside-Wakad /blog/krisala-riverside-wakad 301
+/blog/krisala-riverside-wakad/ /blog/krisala-riverside-wakad 301
+/krisala-riverside-wakad  /blog/krisala-riverside-wakad 301
+/krisala-riverside        /blog/krisala-riverside-wakad 301
+/riverside-wakad          /blog/krisala-riverside-wakad 301
+/krisala-wakad            /blog/krisala-riverside-wakad 301
 /invest/                  /invest             301
 /Invest                   /invest             301
 /market/                  /market             301

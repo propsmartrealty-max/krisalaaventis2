@@ -638,7 +638,7 @@ export default function Home() {
 
     <div class="authority-tabs">
       <button class="auth-tab-btn active" data-auth="auth-krisala">🏢 Krisala Legacy Portfolio (21)</button>
-      <button class="auth-tab-btn" data-auth="auth-luxury">💎 Tathawade &amp; Wakad Luxury (20)</button>
+      <button class="auth-tab-btn" data-auth="auth-luxury">💎 Tathawade &amp; Wakad Luxury (21)</button>
       <button class="auth-tab-btn" data-auth="auth-west">💼 West Pune IT Corridor (18)</button>
       <button class="auth-tab-btn" data-auth="auth-pcmc">🏛️ PCMC Growth Nodes (12)</button>
       <button class="auth-tab-btn" data-auth="auth-central">🌆 Prime Central &amp; East (12)</button>
@@ -659,6 +659,10 @@ export default function Home() {
           <a title="Luxury Flats in Wakad vs Tathawade" href="/tathawade-vs-wakad" class="authority-keyword-chip">
             <span class="kw-text">Luxury Flats in Wakad vs Tathawade</span>
             <span class="kw-intent">25% Bigger Carpet</span>
+          </a>
+          <a title="Krisala Riverside Wakad — 3 &amp; 4 BHK Luxury Residences" href="/blog/krisala-riverside-wakad" class="authority-keyword-chip">
+            <span class="kw-text">Krisala Riverside Wakad</span>
+            <span class="kw-intent">3 &amp; 4 BHK Prime Wakad</span>
           </a>
           <a title="Luxury 2 BHK Flats in Tathawade" href="/floor-plans" class="authority-keyword-chip">
             <span class="kw-text">Luxury 2 BHK Flats in Tathawade</span>
