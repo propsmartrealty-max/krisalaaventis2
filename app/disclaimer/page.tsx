@@ -167,7 +167,7 @@ export default function DisclaimerPage() {
             <ul style={{ listStyle: 'none', paddingLeft: 0, lineHeight: 2 }}>
               <li><strong>Site Office:</strong> Krisala Aventis Sales Experience Center, Beside Shakai Circle, Mumbai-Pune-Bangalore Highway Service Road, Tathawade, Pune, Maharashtra 411033</li>
               <li><strong>Official Phone:</strong> <a href="tel:+917744009295" style={{ color: 'var(--clr-gold)' }}>+91 7744009295</a></li>
-              <li><strong>Official Email:</strong> <a href="mailto:propsmartrealty@gmail.com" style={{ color: 'var(--clr-gold)' }}>propsmartrealty@gmail.com</a></li>
+              <li><strong>Official Email:</strong> <a href="mailto:sales@krisalaventis.in" style={{ color: 'var(--clr-gold)' }}>sales@krisalaventis.in</a></li>
               <li><strong>Developer:</strong> Krisala Legacy Pune</li>
               <li><strong>MahaRERA Registration:</strong> P52100080336</li>
             </ul>

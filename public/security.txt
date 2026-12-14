@@ -1,4 +1,4 @@
-Contact: mailto:propsmartrealty@gmail.com
+Contact: mailto:sales@krisalaventis.in
 Expires: 2027-09-24T12:00:00.000Z
 Preferred-Languages: en, hi, mr
 Canonical: https://krisalaventis.in/.well-known/security.txt

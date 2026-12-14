@@ -9,7 +9,7 @@ const SOVEREIGN_CONFIG = {
   CLARITY_ID: 'XXXXXXX',           // Replace with your Microsoft Clarity Project ID
   HOTJAR_ID: 'XXXXXXX',            // Replace with your Hotjar Site ID
   WHATSAPP_PHONE: '917744009295',
-  OFFICIAL_EMAIL: 'propsmartrealty@gmail.com'
+  OFFICIAL_EMAIL: 'sales@krisalaventis.in'
 };
 
 // 1. Google Tag Manager (GTM)

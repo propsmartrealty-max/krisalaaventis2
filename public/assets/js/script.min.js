@@ -210,7 +210,7 @@
   /* =============================================
      7. SOVEREIGN ENQUIRY PIPELINE
         — Dual Dispatch: WhatsApp + Thank You State
-        — Destination: propsmartrealty@gmail.com
+        — Destination: Krisala Aventis Sales Desk
      ============================================= */
   const forms = document.querySelectorAll('.sovereign-form-logic');
   const modal = document.getElementById('enquiryModal');
@@ -397,7 +397,7 @@
             markVaultDelivered(data);
             try { if (typeof fbq === 'function') fbq('track', 'Lead'); } catch(e) {}
           } else {
-            console.warn('[Sovereign Pipeline] Local API route unconfigured or failed. Triggering Direct Web3Forms Relay to propsmartrealty@gmail.com...');
+            console.warn('[Sovereign Pipeline] Local API route unconfigured or failed. Triggering Direct Web3Forms Relay...');
             try {
               const backupRes = await fetch('https://api.web3forms.com/submit', {
                 method: 'POST',
@@ -406,12 +406,11 @@
                   access_key: 'b28972bc-8e15-4fe5-86b7-82b12ee0e82b',
                   subject: `🔥 New Lead: ${leadData.name} — Krisala Aventis`,
                   from_name: 'Krisala Aventis Portal',
-                  to_email: 'propsmartrealty@gmail.com',
                   ...leadData
                 })
               });
               if (backupRes.ok) {
-                console.log('[Sovereign Pipeline] Web3Forms Relay SUCCESS to propsmartrealty@gmail.com');
+                console.log('[Sovereign Pipeline] Web3Forms Relay SUCCESS');
                 markVaultDelivered(data);
               } else {
                 queueFailedLead(data);
