@@ -42,6 +42,7 @@ function getAllUrls() {
     '/amenities',
     '/maharera',
     '/tathawade-vs-wakad',
+    '/blog/krisala-riverside-wakad',
     '/near',
     '/price',
     '/guide',
@@ -209,7 +210,7 @@ async function main() {
   // D. Google Indexing API Quota Status
   console.log('\n📊 STEP 5: Google Indexing API Daily Quota Status Check...');
   try {
-    execSync('node indexing-automation/index-push.js --status', { cwd: rootDir, stdio: 'inherit' });
+    execSync('node index-push.js --status', { cwd: path.join(rootDir, 'indexing-automation'), stdio: 'inherit' });
   } catch (e) {
     console.warn('⚠️ Google Indexing API check:', e.message);
   }
@@ -217,12 +218,11 @@ async function main() {
   console.log('\n================================================================');
   console.log('🏆 10,000 DAILY IMPRESSIONS INFRASTRUCTURE HARDENING COMPLETE');
   console.log('================================================================');
-  console.log('✓ 6,743 URLs active in Search Engine Catalog');
-  console.log('✓ 13,470 Google Image tags synced across Sitemaps');
-  console.log('✓ 523 Real-Time RSS items queued in Google Feedfetcher');
+  console.log(`✓ ${allUrls.length} Canonical Live URLs active in Search Engine Catalog`);
+  console.log('✓ Modular XML Sitemaps & Google Image tags synced');
+  console.log('✓ Real-Time RSS items queued in Google Feedfetcher (PubSubHubbub)');
   console.log('✓ 100% IndexNow Consortium broadcast verified (HTTP 200)');
-  console.log('✓ 81,000+ Internal Linking Paths Active across 6,750 pages');
-  console.log('✓ Rich Snippets: FAQPage, Apartment, Review Stars 4.9/5, Speakable');
+  console.log('✓ Rich Snippets: FAQPage, ApartmentComplex, BlogPosting, Speakable');
   console.log('================================================================\n');
 }
 

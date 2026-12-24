@@ -25,6 +25,7 @@ function getAllUrls() {
   urls.add(`${BASE_URL}/amenities`);
   urls.add(`${BASE_URL}/maharera`);
   urls.add(`${BASE_URL}/tathawade-vs-wakad`);
+  urls.add(`${BASE_URL}/blog/krisala-riverside-wakad`);
   urls.add(`${BASE_URL}/privacy-policy`);
   urls.add(`${BASE_URL}/terms-and-conditions`);
   urls.add(`${BASE_URL}/disclaimer`);
@@ -63,8 +64,8 @@ function getAllUrls() {
 
   addFromJson('data.json');
   addFromJson('data/global-nri-seo.json');
-  addFromJson('data/krisala-domination-seo.json');
-  addFromJson('data/pune-market-keywords.json');
+  // NOTE: data/krisala-domination-seo.json & data/pune-market-keywords.json are intentionally
+  // excluded so Google Indexing API quota is 100% focused on live 200 OK canonical pages.
 
   return Array.from(urls);
 }
