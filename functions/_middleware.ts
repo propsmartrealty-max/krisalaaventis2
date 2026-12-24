@@ -179,5 +179,110 @@ export async function onRequest(context: any) {
     return Response.redirect(targetUrl, 301);
   }
 
-  return context.next();
+  // Execute origin/static fetch
+  const originResponse = await context.next();
+  const contentType = originResponse.headers.get('content-type') || '';
+
+  // Only apply HTMLRewriter & Edge SEO Header Pipeline to 200 OK HTML responses
+  if (!originResponse.ok || !contentType.includes('text/html')) {
+    return originResponse;
+  }
+
+  // Identify crawler / user-agent profile for edge observability
+  const ua = (context.request.headers.get('user-agent') || '').toLowerCase();
+  let botProfile = 'browser';
+  if (ua.includes('google-inspectiontool')) botProfile = 'google-inspectiontool';
+  else if (ua.includes('googlebot-image')) botProfile = 'googlebot-image';
+  else if (ua.includes('googlebot')) botProfile = 'googlebot';
+  else if (ua.includes('bingbot')) botProfile = 'bingbot';
+  else if (ua.includes('gptbot') || ua.includes('oai-searchbot') || ua.includes('claudebot') || ua.includes('perplexitybot') || ua.includes('google-extended')) botProfile = 'ai-crawler';
+
+  const canonicalUrl = `https://krisalaventis.in${normalizedPath === '/' ? '' : normalizedPath}`;
+
+  // Clone and enrich HTTP headers for Googlebot, Crawlers & Edge Caching
+  const headers = new Headers(originResponse.headers);
+  headers.set('X-Robots-Tag', 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1');
+  headers.set(
+    'Link',
+    `<${canonicalUrl}>; rel="canonical", <https://krisalaventis.in/sitemap.xml>; rel="sitemap"; type="application/xml", <https://krisalaventis.in/llms.txt>; rel="alternate"; type="text/plain", <https://krisalaventis.in/feed.xml>; rel="alternate"; type="application/rss+xml"`
+  );
+  headers.set('X-CF-HTMLRewriter', 'Krisala-Edge-HTML5-V6');
+  headers.set('X-Edge-Crawler-Profile', botProfile);
+  if (!headers.has('Cache-Control')) {
+    headers.set('Cache-Control', 'public, max-age=0, s-maxage=86400, stale-while-revalidate=604800');
+  }
+
+  const edgeResponse = new Response(originResponse.body, {
+    status: originResponse.status,
+    statusText: originResponse.statusText,
+    headers,
+  });
+
+  // Cloudflare HTMLRewriter streaming DOM pipeline
+  // @ts-ignore - HTMLRewriter is provided globally in Cloudflare Pages Workers runtime
+  if (typeof HTMLRewriter === 'undefined') {
+    return edgeResponse;
+  }
+
+  // @ts-ignore
+  return new HTMLRewriter()
+    .on('html', {
+      element(el: any) {
+        if (!el.getAttribute('lang')) {
+          el.setAttribute('lang', 'en-IN');
+        }
+        el.setAttribute('data-edge-engine', 'cf-htmlrewriter-v6');
+      },
+    })
+    .on('head', {
+      element(el: any) {
+        el.append(
+          `<meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">` +
+          `<link rel="sitemap" type="application/xml" title="Krisala Aventis Sitemap" href="https://krisalaventis.in/sitemap.xml">` +
+          `<link rel="alternate" type="application/rss+xml" title="Krisala Aventis Tathawade Feed" href="https://krisalaventis.in/feed.xml">` +
+          `<link rel="alternate" type="text/plain" title="Krisala Aventis LLM Ground Truth" href="https://krisalaventis.in/llms.txt">`,
+          { html: true }
+        );
+      },
+    })
+    .on('img', {
+      element(el: any) {
+        if (!el.getAttribute('decoding')) {
+          el.setAttribute('decoding', 'async');
+        }
+        const fetchPriority = el.getAttribute('fetchpriority');
+        const src = el.getAttribute('src') || '';
+        if (!el.getAttribute('loading') && fetchPriority !== 'high' && !src.includes('hero')) {
+          el.setAttribute('loading', 'lazy');
+        }
+        const alt = el.getAttribute('alt');
+        if (!alt || alt.trim() === '') {
+          el.setAttribute('alt', 'Krisala Aventis Tathawade — Luxury 2.25 & 3.25 BHK Smart Study Residences');
+        }
+      },
+    })
+    .on('a[target="_blank"]', {
+      element(el: any) {
+        const rel = el.getAttribute('rel') || '';
+        if (!rel.includes('noopener')) {
+          el.setAttribute('rel', rel ? `${rel} noopener noreferrer` : 'noopener noreferrer');
+        }
+      },
+    })
+    .on('nav', {
+      element(el: any) {
+        if (!el.getAttribute('role')) el.setAttribute('role', 'navigation');
+      },
+    })
+    .on('main', {
+      element(el: any) {
+        if (!el.getAttribute('role')) el.setAttribute('role', 'main');
+      },
+    })
+    .on('footer', {
+      element(el: any) {
+        if (!el.getAttribute('role')) el.setAttribute('role', 'contentinfo');
+      },
+    })
+    .transform(edgeResponse);
 }
