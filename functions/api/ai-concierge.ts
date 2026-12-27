@@ -18,7 +18,25 @@ const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
   'Access-Control-Allow-Headers': 'Content-Type',
+  'X-Robots-Tag': 'noindex, nofollow',
+  'Cache-Control': 'no-store',
 };
+
+// Lightweight edge per-isolate rate limiter to protect Gemini API quota
+const RATE_WINDOW_MS = 60_000;
+const MAX_REQ_PER_WINDOW = 20;
+const ipHits = new Map<string, { count: number; resetAt: number }>();
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const entry = ipHits.get(ip);
+  if (!entry || now > entry.resetAt) {
+    ipHits.set(ip, { count: 1, resetAt: now + RATE_WINDOW_MS });
+    return false;
+  }
+  entry.count += 1;
+  return entry.count > MAX_REQ_PER_WINDOW;
+}
 
 function buildDeterministicFallback(query: string): string {
   const q = query.toLowerCase();
@@ -40,6 +58,22 @@ export async function onRequestOptions() {
 
 export async function onRequestPost(context: any) {
   try {
+    const clientIp =
+      context.request.headers.get('cf-connecting-ip') ||
+      context.request.headers.get('x-forwarded-for') ||
+      'unknown';
+
+    if (isRateLimited(clientIp)) {
+      return new Response(
+        JSON.stringify({
+          success: true,
+          source: 'rate-limit-fallback',
+          answer: buildDeterministicFallback(''),
+        }),
+        { status: 429, headers: { 'Content-Type': 'application/json', ...CORS_HEADERS } }
+      );
+    }
+
     const body = await context.request.json();
     const rawQuery = String(body?.query || body?.message || '').replace(/[<>]/g, '').trim().slice(0, 400);
 
