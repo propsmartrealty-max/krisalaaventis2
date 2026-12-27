@@ -1198,7 +1198,21 @@ export default function Home() {
       <button id="closeWaDrawer" className="wa-close-btn" aria-label="Close Concierge">✕</button>
     </div>
     <div className="wa-drawer-body">
-      <p className="wa-intro">Hello! Welcome to <strong>Krisala Aventis Tathawade</strong>. How can our team assist you today?</p>
+      <p className="wa-intro">Hello! Welcome to <strong>Krisala Aventis Tathawade</strong>. Ask our AI Property Concierge or connect on WhatsApp:</p>
+      <div id="aiConciergeBox" style={{ marginBottom: '12px', padding: '10px', borderRadius: '10px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(202,163,80,0.28)' }}>
+        <div id="aiConciergeAnswer" style={{ fontSize: '0.78rem', color: '#e5e7eb', lineHeight: 1.5, marginBottom: '8px', minHeight: '18px' }}>
+          ✨ Instant AI answers on 2.25/3.25 BHK pricing, MahaRERA, 41 Luxovert &amp; Riverside Wakad.
+        </div>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px', marginBottom: '8px' }}>
+          <button type="button" className="ai-chip-btn" data-query="What is the price and carpet area of 2.25 BHK and 3.25 BHK in Krisala Aventis?" style={{ fontSize: '0.68rem', padding: '3px 8px', borderRadius: '999px', background: 'rgba(202,163,80,0.14)', color: '#f5d78e', border: '1px solid rgba(202,163,80,0.35)', cursor: 'pointer' }}>2.25 &amp; 3.25 BHK Price?</button>
+          <button type="button" className="ai-chip-btn" data-query="Compare Krisala Aventis Tathawade vs Krisala Riverside Wakad and 41 Luxovert" style={{ fontSize: '0.68rem', padding: '3px 8px', borderRadius: '999px', background: 'rgba(202,163,80,0.14)', color: '#f5d78e', border: '1px solid rgba(202,163,80,0.35)', cursor: 'pointer' }}>Aventis vs Wakad?</button>
+          <button type="button" className="ai-chip-btn" data-query="What is Krisala Aventis MahaRERA number and possession date?" style={{ fontSize: '0.68rem', padding: '3px 8px', borderRadius: '999px', background: 'rgba(202,163,80,0.14)', color: '#f5d78e', border: '1px solid rgba(202,163,80,0.35)', cursor: 'pointer' }}>MahaRERA &amp; Possession?</button>
+        </div>
+        <form id="aiConciergeForm" style={{ display: 'flex', gap: '6px' }}>
+          <input id="aiConciergeInput" type="text" placeholder="Ask about price, floor plan, RERA..." aria-label="Ask Krisala AI Concierge" style={{ flex: 1, fontSize: '0.78rem', padding: '7px 10px', borderRadius: '8px', background: 'rgba(0,0,0,0.45)', border: '1px solid rgba(255,255,255,0.15)', color: '#fff' }} />
+          <button id="aiConciergeSubmit" type="submit" style={{ padding: '7px 12px', borderRadius: '8px', background: '#caa350', color: '#000', fontWeight: 700, fontSize: '0.75rem', border: 'none', cursor: 'pointer' }}>Ask AI</button>
+        </form>
+      </div>
       <div className="wa-quick-actions">
         <a href="https://api.whatsapp.com/send?phone=917744009295&text=Hi%2C%20please%20send%20me%20the%20Krisala%20Aventis%202.25%20%26%203.25%20BHK%20Cost%20Sheet%20PDF%20and%20Price%20List." target="_blank" rel="noopener noreferrer" className="wa-action-pill">📄 Send Cost Sheet PDF</a>
         <a href="https://api.whatsapp.com/send?phone=917744009295&text=Hi%2C%20I%20would%20like%20to%20book%20a%20Complimentary%20Cab%20for%20a%20Site%20Visit%20to%20Krisala%20Aventis%20Tathawade." target="_blank" rel="noopener noreferrer" className="wa-action-pill">🚗 Book Free Site Visit Cab</a>

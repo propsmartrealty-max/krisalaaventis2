@@ -977,6 +977,51 @@
     });
   }
 
+  // 15b. GEMINI AI PROPERTY CONCIERGE HANDLER (/api/ai-concierge)
+  const aiForm = document.getElementById('aiConciergeForm');
+  const aiInput = document.getElementById('aiConciergeInput');
+  const aiAnswer = document.getElementById('aiConciergeAnswer');
+  const aiSubmit = document.getElementById('aiConciergeSubmit');
+
+  async function askKrisalaAI(queryText) {
+    if (!queryText || !aiAnswer) return;
+    aiAnswer.textContent = 'Thinking with Krisala AI...';
+    if (aiSubmit) aiSubmit.disabled = true;
+    try {
+      const res = await fetch('/api/ai-concierge', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query: queryText })
+      });
+      const json = await res.json();
+      aiAnswer.textContent = json.answer || 'Call +91 7744009295 for verified pricing and floor plans.';
+      trackEvent('Engagement', 'AI Concierge Query', queryText.slice(0, 60));
+    } catch (err) {
+      aiAnswer.textContent = 'Krisala Aventis (P52100080336): 2.25 BHK (839 sq.ft) from ₹85L*, 3.25 BHK (1,116 sq.ft) from ₹1.15 Cr*. Call +91 7744009295.';
+    } finally {
+      if (aiSubmit) aiSubmit.disabled = false;
+    }
+  }
+
+  if (aiForm && aiInput) {
+    aiForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = aiInput.value.trim();
+      if (q) {
+        askKrisalaAI(q);
+        aiInput.value = '';
+      }
+    });
+  }
+
+  document.querySelectorAll('.ai-chip-btn').forEach((chip) => {
+    chip.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const q = chip.getAttribute('data-query');
+      if (q) askKrisalaAI(q);
+    });
+  });
+
   /* =============================================
      16. PUNE REAL ESTATE AUTHORITY INDEX TABS
      ============================================= */
