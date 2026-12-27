@@ -181,7 +181,49 @@ Pages: ${JSON.stringify(topPages.slice(0, 10))}`;
     console.log('   ⚠️ GEMINI_API_KEY not found in .env.local; skipped Gemini synthesis.');
   }
 
-  // 5. Save Report to gitignored scratch/
+  // 5. IndexNow Priority Broadcast (Bing, Yandex, IndexNow API)
+  console.log('\n5️⃣  Broadcasting Priority URLs to IndexNow Consortium...');
+  const priorityUrls = [
+    `${DOMAIN}`,
+    `${DOMAIN}/pricing`,
+    `${DOMAIN}/floor-plans`,
+    `${DOMAIN}/location`,
+    `${DOMAIN}/amenities`,
+    `${DOMAIN}/maharera`,
+    `${DOMAIN}/tathawade-vs-wakad`,
+    `${DOMAIN}/krisala-pune-projects`,
+    `${DOMAIN}/blog/krisala-riverside-wakad`,
+  ];
+  for (const ep of ['https://api.indexnow.org/indexnow', 'https://www.bing.com/indexnow']) {
+    try {
+      const idxRes = await postJson(
+        ep,
+        {},
+        {
+          host: 'krisalaventis.in',
+          key: 'krisalaaventis2026indexnow',
+          keyLocation: `${DOMAIN}/krisalaaventis2026indexnow.txt`,
+          urlList: priorityUrls,
+        }
+      );
+      console.log(`   ✅ IndexNow ${new URL(ep).hostname} -> HTTP ${idxRes.status}`);
+    } catch (e) {
+      console.log(`   ⚠️ IndexNow ${ep}: ${e.message}`);
+    }
+  }
+
+  // 6. Google Indexing API Priority Push (Quota-Safe)
+  console.log('\n6️⃣  Running Google Indexing API Priority Sync...');
+  try {
+    execSync('node index-push.js --priority', {
+      cwd: path.join(rootDir, 'indexing-automation'),
+      stdio: 'inherit',
+    });
+  } catch (e) {
+    console.log('   ⚠️ Google Indexing API step note:', e.message);
+  }
+
+  // 7. Save Report to gitignored scratch/
   const scratchDir = path.join(rootDir, 'scratch');
   if (!fs.existsSync(scratchDir)) fs.mkdirSync(scratchDir, { recursive: true });
   const reportPath = path.join(scratchDir, 'google-gemini-automation-report.json');

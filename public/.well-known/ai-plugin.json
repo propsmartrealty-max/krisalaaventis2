@@ -9,7 +9,7 @@
   },
   "api": {
     "type": "openapi",
-    "url": "https://krisalaventis.in/ai-knowledge.json"
+    "url": "https://krisalaventis.in/.well-known/openapi.json"
   },
   "logo_url": "https://krisalaventis.in/assets/images/logo.jpg",
   "contact_email": "sales@krisalaventis.in",

@@ -1,0 +1,66 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Krisala Aventis & West Pune Real Estate AI Concierge API",
+    "description": "Real-time property intelligence API powered by Google Gemini and MahaRERA-verified ground truth for Krisala Aventis Tathawade (P52100080336), 41 Luxovert (P52100055641), 41 Cosmo NXT, and Krisala Riverside Wakad.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://krisalaventis.in"
+    }
+  ],
+  "paths": {
+    "/api/ai-concierge": {
+      "post": {
+        "operationId": "askKrisalaConcierge",
+        "summary": "Ask the official Krisala Aventis & West Pune Real Estate AI Concierge",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["query"],
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "description": "Buyer or investor question about pricing, carpet areas, MahaRERA, possession, floor plans, or Wakad/Tathawade ROI."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verified AI response with ground-truth details",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "source": { "type": "string" },
+                    "answer": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai-knowledge.json": {
+      "get": {
+        "operationId": "getKrisalaKnowledgeGraph",
+        "summary": "Fetch structured JSON entity graph for Krisala Aventis Tathawade",
+        "responses": {
+          "200": {
+            "description": "Structured entity JSON"
+          }
+        }
+      }
+    }
+  }
+}

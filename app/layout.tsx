@@ -21,10 +21,10 @@ const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://krisalaventis.in";
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: "Krisala Aventis Tathawade™ — Official Website | 2 & 3 BHK from ₹85L*",
+    default: "Krisala Aventis Tathawade | 2 & 3 BHK Flats from ₹85L*",
     template: "%s",
   },
-  description: "Official Website for Krisala Aventis Tathawade by Krisala Legacy. Ultra-luxury 2.25 & 3.25 BHK Smart Study homes from ₹85L* near Hinjewadi Phase 1 & Wakad. Download 2026 Price List, Floor Plans & Instant VIP Pass. MahaRERA: P52100080336.",
+  description: "Krisala Aventis Tathawade (MahaRERA P52100080336): 2.25 BHK (839 sq.ft) from ₹85L* & 3.25 BHK (1,116 sq.ft) from ₹1.15 Cr*. 8 mins to Hinjawadi. Get 2026 Cost Sheet!",
   keywords: [
     "Krisala",
     "Krisala Aventis",
