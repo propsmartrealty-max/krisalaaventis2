@@ -251,6 +251,15 @@ Pages: ${JSON.stringify(topPages.slice(0, 10))}`;
     }
   }
 
+  // Verify live Gemini AI Concierge Edge Endpoint
+  try {
+    const aiCheck = await postJson(`${DOMAIN}/api/ai-concierge`, {}, { query: 'MahaRERA number?' });
+    healthChecks[`${DOMAIN}/api/ai-concierge`] = { status: aiCheck.status, source: aiCheck?.data?.source || 'unknown' };
+    console.log(`   ${aiCheck.status === 200 ? '✅' : '⚠️'} ${DOMAIN}/api/ai-concierge -> HTTP ${aiCheck.status} (${aiCheck?.data?.source})`);
+  } catch (e) {
+    healthChecks[`${DOMAIN}/api/ai-concierge`] = { status: null, error: e.message };
+  }
+
   // 8. Save Report to gitignored scratch/
   const scratchDir = path.join(rootDir, 'scratch');
   if (!fs.existsSync(scratchDir)) fs.mkdirSync(scratchDir, { recursive: true });

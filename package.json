@@ -11,6 +11,7 @@
     "start": "next start",
     "lint": "next lint",
     "cf:purge": "node scripts/cloudflare-purge.js",
+    "cf:harden": "node scripts/harden-cloudflare-zone.js",
     "index:google": "node indexing-automation/index-push.js",
     "index:check": "node indexing-automation/index-push.js --check",
     "index:priority": "node indexing-automation/index-push.js --priority",
