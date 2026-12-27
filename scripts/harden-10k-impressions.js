@@ -42,6 +42,7 @@ function getAllUrls() {
     '/amenities',
     '/maharera',
     '/tathawade-vs-wakad',
+    '/krisala-pune-projects',
     '/blog/krisala-riverside-wakad',
     '/near',
     '/price',

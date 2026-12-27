@@ -63,6 +63,11 @@ const pillarPages = [
     title: 'Krisala Riverside Wakad: 3 & 4 BHK Luxury Residences in Prime Wakad (2026 Guide)',
     link: `${BASE_URL}/blog/krisala-riverside-wakad`,
     desc: 'Complete 2026 buyer dossier on Krisala Riverside Wakad: configurations, carpet areas, indicative pre-launch pricing, 3 & 4 BHK Jodi options, amenities & ROI.'
+  },
+  {
+    title: 'Krisala Developers Pune Projects & 43-Micro-Market Real Estate Guide (2026)',
+    link: `${BASE_URL}/krisala-pune-projects`,
+    desc: 'MahaRERA-verified guide comparing Krisala Aventis, 41 Luxovert, 41 Cosmo NXT, and Krisala Riverside across 43 West Pune & PCMC micro-markets.'
   }
 ];
 

@@ -1176,6 +1176,7 @@ export default function Home() {
           <a href="/pricing" style="color: var(--clr-gold); font-size: 0.86rem; font-weight: 600; text-decoration: underline;">View 2026 Cost Sheet →</a>
           <a href="/maharera" style="color: var(--clr-gold); font-size: 0.86rem; font-weight: 600; text-decoration: underline;">Verify MahaRERA →</a>
           <a href="/tathawade-vs-wakad" style="color: var(--clr-gold); font-size: 0.86rem; font-weight: 600; text-decoration: underline;">Tathawade vs Wakad →</a>
+          <a href="/krisala-pune-projects" style="color: var(--clr-gold); font-size: 0.86rem; font-weight: 600; text-decoration: underline;">All Krisala Pune Projects (43 Micro-Markets) →</a>
         </div>
       </article>
     </div>

@@ -25,6 +25,7 @@ function getAllUrls() {
   urls.add(`${BASE_URL}/amenities`);
   urls.add(`${BASE_URL}/maharera`);
   urls.add(`${BASE_URL}/tathawade-vs-wakad`);
+  urls.add(`${BASE_URL}/krisala-pune-projects`);
   urls.add(`${BASE_URL}/blog/krisala-riverside-wakad`);
   urls.add(`${BASE_URL}/privacy-policy`);
   urls.add(`${BASE_URL}/terms-and-conditions`);

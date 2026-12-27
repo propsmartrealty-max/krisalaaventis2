@@ -51,7 +51,12 @@ const REDIRECT_MAP: Record<string, string> = {
   '/krisala-riverside-wakad': '/blog/krisala-riverside-wakad',
   '/krisala-riverside': '/blog/krisala-riverside-wakad',
   '/riverside-wakad': '/blog/krisala-riverside-wakad',
-  '/krisala-wakad': '/blog/krisala-riverside-wakad'
+  '/krisala-wakad': '/blog/krisala-riverside-wakad',
+  '/krisala-41-luxovert': '/krisala-pune-projects',
+  '/41-luxovert': '/krisala-pune-projects',
+  '/krisala-41-cosmo-nxt': '/krisala-pune-projects',
+  '/41-cosmo-nxt': '/krisala-pune-projects',
+  '/pune-real-estate': '/krisala-pune-projects'
 };
 
 // Keyword-to-pillar mapping for /market/* wildcard redirects (runs at edge, zero static files)

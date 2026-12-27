@@ -45,6 +45,13 @@ http://krisalaventis.in/*        https://krisalaventis.in/:splat   301!
 /krisala-riverside        /blog/krisala-riverside-wakad 301
 /riverside-wakad          /blog/krisala-riverside-wakad 301
 /krisala-wakad            /blog/krisala-riverside-wakad 301
+/krisala-pune-projects/   /krisala-pune-projects 301
+/Krisala-Pune-Projects    /krisala-pune-projects 301
+/krisala-41-luxovert      /krisala-pune-projects 301
+/41-luxovert              /krisala-pune-projects 301
+/krisala-41-cosmo-nxt     /krisala-pune-projects 301
+/41-cosmo-nxt             /krisala-pune-projects 301
+/pune-real-estate         /krisala-pune-projects 301
 /invest/                  /invest             301
 /Invest                   /invest             301
 /market/                  /market             301

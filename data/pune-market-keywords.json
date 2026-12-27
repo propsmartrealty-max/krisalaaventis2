@@ -1,87 +1,75 @@
 {
-  "krisala_brand_hierarchy": [
-    { "term": "Krisala Aventis Tathawade", "url": "/", "intent": "Flagship Luxury Project" },
-    { "term": "Krisala Developers Pune", "url": "/#related-projects", "intent": "Developer Entity" },
-    { "term": "Krisala Legacy Pune", "url": "/#related-projects", "intent": "Brand Track Record" },
-    { "term": "Krisala Luxovert Tathawade", "url": "/#related-projects", "intent": "Luxury High-Rise Project" },
-    { "term": "Krisala 41 Cosmo Tathawade", "url": "/#related-projects", "intent": "Residential Project" },
-    { "term": "Krisala 41 Estera Punawale", "url": "/#related-projects", "intent": "Punawale Project" },
-    { "term": "Krisala 41 Zircon Tathawade", "url": "/#related-projects", "intent": "Tathawade Project" },
-    { "term": "Krisala 41 Evok Ravet", "url": "/#related-projects", "intent": "Ravet Project" },
-    { "term": "Krisala 41 Platinium Marunji", "url": "/#related-projects", "intent": "Marunji IT Corridor" },
-    { "term": "Krisala 41 Zillenia Punawale", "url": "/#related-projects", "intent": "Township Project" },
-    { "term": "Krisala 41 Magia Tathawade", "url": "/#related-projects", "intent": "Tathawade Landmark" },
-    { "term": "Krisala 41 Presidency Pune", "url": "/#related-projects", "intent": "Premium Tower" },
-    { "term": "Krisala 41 Shadow Tathawade", "url": "/#related-projects", "intent": "Residential Gated Community" },
-    { "term": "Krisala 41 Elite Wakad", "url": "/#related-projects", "intent": "Wakad Project" },
-    { "term": "Krisala 41 Boulevard Punawale", "url": "/#related-projects", "intent": "Punawale High-Rise" },
-    { "term": "Krisala 41 Octave Hinjewadi", "url": "/#related-projects", "intent": "Hinjewadi Tech Corridor" },
-    { "term": "Krisala Aventis Floor Plan 2.25 BHK", "url": "/#floorplans", "intent": "Floor Plan Layout" },
-    { "term": "Krisala Aventis Floor Plan 3.25 BHK", "url": "/#floorplans", "intent": "Luxury Floor Plan" },
-    { "term": "Krisala Aventis Price List & Cost Sheet", "url": "/#contact", "intent": "Pricing & Cost Sheet" },
-    { "term": "Krisala Aventis Construction Status 2026", "url": "/#amenities", "intent": "Aluform Construction Status" },
-    { "term": "Krisala Aventis MahaRERA P52100080336", "url": "/#rera-vault", "intent": "Legal RERA Verification" }
+  "metadata": {
+    "source": "krisala_aventis_20000_plus_keywords.csv",
+    "total_keywords_analyzed": 22000,
+    "architecture": "Google Helpful Content Hub-and-Spoke (Anti-Spam Compliant)",
+    "last_updated": "2026-12-27"
+  },
+  "krisala_projects": [
+    {
+      "name": "Krisala Aventis",
+      "primary_market": "Tathawade",
+      "maharera": "P52100080336",
+      "configurations": ["2.25 BHK (839 sq.ft)", "3.25 BHK (1116 sq.ft)"],
+      "canonical_url": "https://krisalaventis.in"
+    },
+    {
+      "name": "Krisala 41 Luxovert",
+      "primary_market": "Tathawade",
+      "maharera": "P52100055641",
+      "configurations": ["2 BHK", "3 BHK", "4 BHK", "5 BHK"],
+      "canonical_url": "https://krisalaventis.in/krisala-pune-projects#luxovert"
+    },
+    {
+      "name": "Krisala 41 Cosmo NXT",
+      "primary_market": "Jeevan Nagar, Tathawade",
+      "maharera": "P52100045292 / P52100047695",
+      "configurations": ["2 BHK", "2.5 BHK", "2.75 BHK"],
+      "canonical_url": "https://krisalaventis.in/krisala-pune-projects#cosmo-nxt"
+    },
+    {
+      "name": "Krisala Riverside",
+      "primary_market": "Wakad",
+      "maharera": "Pre-Launch (Verify on MahaRERA Portal)",
+      "configurations": ["2 BHK", "3 BHK", "4 BHK Jodi"],
+      "canonical_url": "https://krisalaventis.in/blog/krisala-riverside-wakad"
+    }
   ],
-  "west_pune_it_corridor": [
-    { "term": "Flats in Tathawade Pune", "url": "/#location", "intent": "Tathawade Real Estate" },
-    { "term": "2 BHK Flats in Tathawade", "url": "/#floorplans", "intent": "2 BHK Tathawade" },
-    { "term": "3 BHK Luxury Flats in Tathawade", "url": "/#floorplans", "intent": "3 BHK Tathawade" },
-    { "term": "Flats near Hinjewadi IT Park Phase 1", "url": "/#location", "intent": "Hinjewadi IT Proximity" },
-    { "term": "Properties near Hinjewadi Phase 2", "url": "/#location", "intent": "Hinjewadi Phase 2" },
-    { "term": "Flats near Hinjewadi Phase 3", "url": "/#location", "intent": "Hinjewadi Phase 3" },
-    { "term": "Flats in Wakad Pune", "url": "/#location", "intent": "Wakad Real Estate" },
-    { "term": "Luxury Apartments in Wakad", "url": "/#location", "intent": "Wakad Luxury Homes" },
-    { "term": "Flats in Punawale Pune", "url": "/#location", "intent": "Punawale Real Estate" },
-    { "term": "New Launch Projects in Ravet", "url": "/#location", "intent": "Ravet Real Estate" },
-    { "term": "Flats in Marunji Hinjewadi", "url": "/#location", "intent": "Marunji Real Estate" },
-    { "term": "Flats in Mahalunge Pune", "url": "/#location", "intent": "Mahalunge Corridor" },
-    { "term": "Flats in Baner Pune", "url": "/#location", "intent": "Baner Prime Real Estate" },
-    { "term": "Luxury Apartments in Balewadi High Street", "url": "/#location", "intent": "Balewadi High Street" },
-    { "term": "Flats in Sus Pashan Pune", "url": "/#location", "intent": "Sus Pashan Real Estate" },
-    { "term": "Flats in Bavdhan Pune", "url": "/#location", "intent": "Bavdhan Real Estate" },
-    { "term": "Flats in Aundh Pune", "url": "/#location", "intent": "Aundh Luxury Homes" },
-    { "term": "Flats near Mumbai Pune Expressway Tathawade", "url": "/#location", "intent": "Highway Connectivity" }
-  ],
-  "pcmc_growth_nodes": [
-    { "term": "Flats in Pimpri Chinchwad PCMC", "url": "/#location", "intent": "PCMC Real Estate" },
-    { "term": "Flats in Pimple Saudagar", "url": "/#location", "intent": "Pimple Saudagar" },
-    { "term": "Flats in Pimple Nilakh", "url": "/#location", "intent": "Pimple Nilakh" },
-    { "term": "Flats in Pimple Gurav", "url": "/#location", "intent": "Pimple Gurav" },
-    { "term": "Flats in Thergaon Wakad", "url": "/#location", "intent": "Thergaon Real Estate" },
-    { "term": "Flats in Rahatani Pune", "url": "/#location", "intent": "Rahatani Real Estate" },
-    { "term": "Flats in Kiwale PCMC", "url": "/#location", "intent": "Kiwale Real Estate" },
-    { "term": "Flats in Moshi PCMC", "url": "/#location", "intent": "Moshi Real Estate" },
-    { "term": "Flats in Bhosari PCMC", "url": "/#location", "intent": "Bhosari Industrial Hub" },
-    { "term": "Flats in Akurdi & Nigdi", "url": "/#location", "intent": "Akurdi Nigdi Real Estate" },
-    { "term": "Flats in Charholi & Dighi", "url": "/#location", "intent": "North PCMC" },
-    { "term": "PCMC Stamp Duty & Registration Rates 2026", "url": "/#calculators", "intent": "Stamp Duty Calculator" }
-  ],
-  "central_east_south_pune": [
-    { "term": "Flats in Kharadi IT Hub", "url": "/#location", "intent": "Kharadi Real Estate" },
-    { "term": "Flats in Viman Nagar Pune", "url": "/#location", "intent": "Viman Nagar" },
-    { "term": "Flats in Kalyani Nagar Pune", "url": "/#location", "intent": "Kalyani Nagar" },
-    { "term": "Flats in Koregaon Park Pune", "url": "/#location", "intent": "Koregaon Park" },
-    { "term": "Flats in Magarpatta City Hadapsar", "url": "/#location", "intent": "Magarpatta Hadapsar" },
-    { "term": "Flats in Wagholi Pune", "url": "/#location", "intent": "Wagholi Real Estate" },
-    { "term": "Flats in Kothrud Pune", "url": "/#location", "intent": "Kothrud Real Estate" },
-    { "term": "Flats in Karve Nagar & Erandwane", "url": "/#location", "intent": "Central Pune" },
-    { "term": "Flats in Senapati Bapat Road & Deccan", "url": "/#location", "intent": "Deccan Gymkhana" },
-    { "term": "Flats in Undri & NIBM Road", "url": "/#location", "intent": "South Pune" },
-    { "term": "Flats in Kondhwa & Wanowrie", "url": "/#location", "intent": "Wanowrie Real Estate" },
-    { "term": "Flats on Sinhagad Road Pune", "url": "/#location", "intent": "Sinhagad Road" }
-  ],
-  "high_intent_buyer_silos": [
-    { "term": "New Launch Projects in Pune 2026", "url": "/#inventory-matrix", "intent": "New Launches" },
-    { "term": "Under Construction Flats in Pune", "url": "/#inventory-matrix", "intent": "Under Construction" },
-    { "term": "Pre Launch Offers Pune Real Estate", "url": "/#contact", "intent": "Pre Launch Booking" },
-    { "term": "2.25 BHK Smart Study Homes Pune", "url": "/#floorplans", "intent": "Smart Study Homes" },
-    { "term": "3.25 BHK Luxury Apartments Pune", "url": "/#floorplans", "intent": "Luxury 3 BHK" },
-    { "term": "RERA Approved Residential Projects Pune", "url": "/#rera-vault", "intent": "RERA Approved" },
-    { "term": "Pune Metro Line 3 Property Investment", "url": "/#location", "intent": "Metro Line 3 Investment" },
-    { "term": "NRI Real Estate Investment in Pune", "url": "/#contact", "intent": "NRI Luxury Buying" },
-    { "term": "Home Loan EMI Calculator Pune Real Estate", "url": "/#calculators", "intent": "EMI Calculator" },
-    { "term": "Real Estate Capital Appreciation Calculator Tathawade", "url": "/#calculators", "intent": "ROI Calculator" },
-    { "term": "Gated Community High-Rise Towers Tathawade", "url": "/#amenities", "intent": "Gated Community" },
-    { "term": "Top 10 Builders in West Pune Hinjewadi", "url": "/#related-projects", "intent": "Top Pune Builders" }
-  ]
+  "corridors_43_micro_markets": {
+    "tathawade_wakad_expressway_core": [
+      "Tathawade", "Jeevan Nagar", "Wakad", "Wakad Chowk",
+      "Bhumkar Chowk", "Dange Chowk", "Mumbai Pune Highway", "Aundh Ravet BRTS Road"
+    ],
+    "hinjewadi_it_north_corridor": [
+      "Hinjawadi", "Hinjawadi Phase 1", "Hinjawadi Phase 2", "Hinjawadi Phase 3",
+      "North Hinjawadi", "Marunji", "Maan", "Jambe", "Darumbre"
+    ],
+    "pcmc_expressway_brts_belt": [
+      "Punawale", "Ravet", "Kiwale", "Mamurdi", "Mukai Chowk", "Akurdi", "Nigdi",
+      "Pimpri", "Chinchwad", "Thergaon", "Pimple Saudagar", "Pimple Nilakh",
+      "Rahatani", "Kalewadi", "Vishal Nagar", "PCMC"
+    ],
+    "west_central_pune_lifestyle_belt": [
+      "Balewadi", "Baner", "Mahalunge", "Sus", "Pashan",
+      "Bavdhan", "Aundh", "Kothrud", "West Pune", "Pune West"
+    ]
+  },
+  "search_intent_pillars": {
+    "transactional": {
+      "target_routes": ["/pricing", "/floor-plans", "/#contact"],
+      "core_topics": ["flats for sale", "2.25 BHK homes", "3.25 BHK homes", "4 BHK flats", "price list", "cost sheet", "payment plan", "site visit", "booking process"]
+    },
+    "commercial": {
+      "target_routes": ["/tathawade-vs-wakad", "/krisala-pune-projects", "/invest", "/compare"],
+      "core_topics": ["luxury apartments", "gated community flats", "rental yield", "investment property", "price per square foot", "reviews", "homes for IT professionals"]
+    },
+    "informational": {
+      "target_routes": ["/maharera", "/location", "/amenities", "/feature", "/guide"],
+      "core_topics": ["MahaRERA details", "possession date", "carpet area", "construction update", "smart home features", "wellness homes", "location and connectivity"]
+    },
+    "navigational": {
+      "target_routes": ["/", "/krisala-pune-projects", "/blog/krisala-riverside-wakad"],
+      "core_topics": ["Krisala Aventis", "41 Luxovert", "41 Cosmo NXT", "Krisala Riverside Wakad", "contact number", "brochure", "sample flat"]
+    }
+  }
 }
