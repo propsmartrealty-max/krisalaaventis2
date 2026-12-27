@@ -982,6 +982,7 @@
   const aiInput = document.getElementById('aiConciergeInput');
   const aiAnswer = document.getElementById('aiConciergeAnswer');
   const aiSubmit = document.getElementById('aiConciergeSubmit');
+  const aiHistory = [];
 
   async function askKrisalaAI(queryText) {
     if (!queryText || !aiAnswer) return;
@@ -991,10 +992,13 @@
       const res = await fetch('/api/ai-concierge', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ query: queryText })
+        body: JSON.stringify({ query: queryText, history: aiHistory.slice(-4) })
       });
       const json = await res.json();
-      aiAnswer.textContent = json.answer || 'Call +91 7744009295 for verified pricing and floor plans.';
+      const reply = json.answer || 'Call +91 7744009295 for verified pricing and floor plans.';
+      aiAnswer.textContent = reply;
+      aiHistory.push({ role: 'user', text: queryText }, { role: 'model', text: reply });
+      if (aiHistory.length > 6) aiHistory.splice(0, aiHistory.length - 6);
       trackEvent('Engagement', 'AI Concierge Query', queryText.slice(0, 60));
     } catch (err) {
       aiAnswer.textContent = 'Krisala Aventis (P52100080336): 2.25 BHK (839 sq.ft) from ₹85L*, 3.25 BHK (1,116 sq.ft) from ₹1.15 Cr*. Call +91 7744009295.';

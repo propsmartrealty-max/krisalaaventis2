@@ -245,7 +245,9 @@ export async function onRequest(context: any) {
           `<meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">` +
           `<link rel="sitemap" type="application/xml" title="Krisala Aventis Sitemap" href="https://krisalaventis.in/sitemap.xml">` +
           `<link rel="alternate" type="application/rss+xml" title="Krisala Aventis Tathawade Feed" href="https://krisalaventis.in/feed.xml">` +
-          `<link rel="alternate" type="text/plain" title="Krisala Aventis LLM Ground Truth" href="https://krisalaventis.in/llms.txt">`,
+          `<link rel="alternate" type="text/plain" title="Krisala Aventis LLM Ground Truth" href="https://krisalaventis.in/llms.txt">` +
+          `<link rel="alternate" type="application/json" title="Krisala Aventis AI Knowledge Graph" href="https://krisalaventis.in/ai-knowledge.json">` +
+          `<link rel="ai-plugin" href="https://krisalaventis.in/.well-known/ai-plugin.json">`,
           { html: true }
         );
       },
