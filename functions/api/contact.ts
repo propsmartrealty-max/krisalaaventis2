@@ -1,11 +1,20 @@
+const CONTACT_HEADERS = {
+  'Content-Type': 'application/json',
+  'Access-Control-Allow-Origin': '*',
+  'X-Robots-Tag': 'noindex, nofollow',
+  'Cache-Control': 'no-store',
+};
+
 // Cloudflare Pages Function: /api/contact
 export async function onRequestOptions() {
   return new Response(null, {
-    status: 200,
+    status: 204,
     headers: {
       'Access-Control-Allow-Origin': '*',
       'Access-Control-Allow-Methods': 'POST, OPTIONS',
       'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+      'X-Robots-Tag': 'noindex, nofollow',
+      'Cache-Control': 'no-store',
     },
   });
 }
@@ -17,7 +26,7 @@ export async function onRequestPost(context: any) {
     // Honeypot bot protection
     if (data.bot_check || data.website_url || data.honeypot || data.company_fax) {
       return new Response(JSON.stringify({ success: true, filtered: true }), {
-        headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' }
+        headers: CONTACT_HEADERS
       });
     }
 
@@ -61,17 +70,17 @@ export async function onRequestPost(context: any) {
 
     if (res.ok) {
       return new Response(JSON.stringify({ success: true, edge: true }), {
-        headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' }
+        headers: CONTACT_HEADERS
       });
     }
 
     return new Response(JSON.stringify({ success: true, backup: true }), {
-      headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' }
+      headers: CONTACT_HEADERS
     });
   } catch (err: any) {
     return new Response(JSON.stringify({ success: true, warning: err.message }), {
       status: 200,
-      headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' }
+      headers: CONTACT_HEADERS
     });
   }
 }

@@ -223,7 +223,35 @@ Pages: ${JSON.stringify(topPages.slice(0, 10))}`;
     console.log('   ⚠️ Google Indexing API step note:', e.message);
   }
 
-  // 7. Save Report to gitignored scratch/
+  // 7. Live Production Edge & AI Health Check
+  console.log('\n7️⃣  Verifying Live Edge & AI Concierge Endpoints...');
+  const healthUrls = [
+    `${DOMAIN}/`,
+    `${DOMAIN}/krisala-pune-projects`,
+    `${DOMAIN}/blog/krisala-riverside-wakad`,
+    `${DOMAIN}/.well-known/openapi.json`,
+    `${DOMAIN}/llms.txt`,
+    `${DOMAIN}/sitemap.xml`,
+  ];
+  const healthChecks = {};
+  for (const hu of healthUrls) {
+    try {
+      const code = await new Promise((resolve) => {
+        https
+          .get(hu, { headers: { 'User-Agent': 'Googlebot/2.1 (+http://www.google.com/bot.html)' }, timeout: 10000 }, (res) => {
+            res.resume();
+            resolve(res.statusCode);
+          })
+          .on('error', () => resolve(null));
+      });
+      healthChecks[hu] = code;
+      console.log(`   ${code === 200 ? '✅' : '⚠️'} ${hu} -> HTTP ${code}`);
+    } catch {
+      healthChecks[hu] = null;
+    }
+  }
+
+  // 8. Save Report to gitignored scratch/
   const scratchDir = path.join(rootDir, 'scratch');
   if (!fs.existsSync(scratchDir)) fs.mkdirSync(scratchDir, { recursive: true });
   const reportPath = path.join(scratchDir, 'google-gemini-automation-report.json');
@@ -235,6 +263,7 @@ Pages: ${JSON.stringify(topPages.slice(0, 10))}`;
         gscWindow: { startDate, endDate },
         topQueriesCount: topQueries.length,
         topPagesCount: topPages.length,
+        healthChecks,
         geminiInsights,
       },
       null,
@@ -243,6 +272,7 @@ Pages: ${JSON.stringify(topPages.slice(0, 10))}`;
   );
   console.log(`\n📝 Report saved to ${path.relative(rootDir, reportPath)}`);
   console.log('================================================================\n');
+  process.exit(0);
 }
 
 run().catch((err) => {
